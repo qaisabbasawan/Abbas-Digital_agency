@@ -102,6 +102,14 @@ function RelatedCard({ blog, i }) {
   )
 }
 
+/* <title>: the post's SEO title when it has one (display titles are often
+   long), with the brand appended only while it stays within ~65 characters */
+function seoTitle(blog) {
+  const base = blog.metaTitle || blog.title
+  const branded = `${base} | Abbas Digital Agency`
+  return branded.length <= 65 ? branded : base
+}
+
 export default function BlogDetailPage() {
   const { slug } = useParams()
   const { blogs } = useAuth()
@@ -145,7 +153,7 @@ export default function BlogDetailPage() {
   return (
     <div className="min-h-screen bg-bg-dark">
       <SEO
-        title={`${blog.title} | Abbas Digital Agency`}
+        title={seoTitle(blog)}
         description={blog.metaDesc || blog.title}
         keywords={tagList.join(', ')}
         path={`/blog/${blog.slug}`}
