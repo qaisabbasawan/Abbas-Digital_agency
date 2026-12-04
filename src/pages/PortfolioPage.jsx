@@ -5,11 +5,12 @@ import { ArrowUpRight } from 'lucide-react'
 import Footer from '../components/Footer'
 import SEO from '../components/SEO'
 import { breadcrumbSchema } from '../lib/schema'
+import { clientSites } from '../data/clientSites'
 import RevealText from '../components/anim/RevealText'
 import TiltCard from '../components/anim/TiltCard'
 import Magnetic from '../components/anim/Magnetic'
 
-const projects = [
+const caseStudies = [
   {
     id: 1,
     title: 'TechCorp Solutions',
@@ -168,6 +169,8 @@ const projects = [
   },
 ]
 
+const projects = [...clientSites, ...caseStudies]
+
 const tabs = ['All', 'Web', 'E-Commerce', 'Mobile', 'AI', 'Marketing', 'Branding']
 
 const catColors = {
@@ -177,6 +180,16 @@ const catColors = {
   AI: '#0891B2',
   Marketing: '#F97316',
   Branding: '#D97706',
+}
+
+/* Live client sites open in a new tab; case studies render as plain cards */
+function CardShell({ url, title, children, ...rest }) {
+  if (!url) return <div {...rest}>{children}</div>
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${title} website`} {...rest}>
+      {children}
+    </a>
+  )
 }
 
 const fade = (delay = 0) => ({
@@ -204,7 +217,7 @@ export default function PortfolioPage() {
       />
 
       {/* Page hero */}
-      <section className="relative py-20 lg:py-28 border-b border-white/[0.06] overflow-hidden">
+      <section className="relative py-20 lg:py-28 border-b border-white/6 overflow-hidden">
         {/* dot grid + aurora */}
         <div
           className="absolute inset-0 pointer-events-none"
@@ -216,7 +229,7 @@ export default function PortfolioPage() {
           }}
         />
         <div className="absolute -top-24 right-0 w-[460px] h-[460px] bg-brand-pink/[0.07] rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-[380px] h-[380px] bg-brand-blue/[0.08] rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-[380px] h-[380px] bg-brand-blue/8 rounded-full blur-[120px] pointer-events-none" />
 
         {/* ghost watermark */}
         <span
@@ -235,7 +248,7 @@ export default function PortfolioPage() {
           <motion.p {...fade(0)} className="text-brand-pink text-[11px] tracking-[0.28em] uppercase mb-5">
             Our Portfolio
           </motion.p>
-          <h1 className="font-bold leading-[1.0] mb-6" style={{ fontSize: 'clamp(3rem, 7vw, 6rem)' }}>
+          <h1 className="font-bold leading-none mb-6" style={{ fontSize: 'clamp(3rem, 7vw, 6rem)' }}>
             <RevealText as="span" className="text-white inline-block" stagger={0.09}>
               Selected
             </RevealText>{' '}
@@ -244,7 +257,7 @@ export default function PortfolioPage() {
             </RevealText>
           </h1>
           <motion.p {...fade(0.3)} className="text-white/50 text-[15px] max-w-md leading-relaxed">
-            12 featured projects spanning web, mobile, AI, marketing and branding — a slice of 500+ delivered.
+            {projects.length} featured projects, including live client websites, spanning web, mobile, AI, marketing and branding — a slice of 500+ delivered.
           </motion.p>
         </div>
       </section>
@@ -308,7 +321,9 @@ export default function PortfolioPage() {
                   className="h-full"
                 >
                   <TiltCard max={8} glareColor={`${p.from}29`}>
-                    <div
+                    <CardShell
+                      url={p.url}
+                      title={p.title}
                       className="group relative flex flex-col h-full rounded-3xl overflow-hidden cursor-pointer"
                       style={{
                         background: `linear-gradient(165deg, ${p.from}1C, transparent 50%), linear-gradient(#0A1130, #0A1130)`,
@@ -328,8 +343,8 @@ export default function PortfolioPage() {
                       >
                         <img
                           src={p.img}
-                          alt={p.title}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                          alt={p.url ? `${p.title} website homepage` : p.title}
+                          className={`w-full h-full object-cover ${p.url ? 'object-top' : ''} transition-transform duration-700 ease-out group-hover:scale-110`}
                           loading="lazy"
                           onError={e => { e.target.style.display = 'none' }}
                         />
@@ -338,7 +353,7 @@ export default function PortfolioPage() {
                           className="absolute inset-0 mix-blend-soft-light pointer-events-none"
                           style={{ background: `linear-gradient(135deg, ${p.from}66, transparent 60%)` }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1130] via-black/15 to-black/10 pointer-events-none" />
+                        <div className="absolute inset-0 bg-linear-to-t from-[#0A1130] via-black/15 to-black/10 pointer-events-none" />
 
                         {/* Category chip */}
                         <div
@@ -408,7 +423,7 @@ export default function PortfolioPage() {
                           ))}
                         </div>
                       </div>
-                    </div>
+                    </CardShell>
                   </TiltCard>
                 </motion.div>
               ))}
@@ -418,7 +433,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* CTA section */}
-      <section className="py-24 bg-bg-dark2 border-t border-white/[0.06]">
+      <section className="py-24 bg-bg-dark2 border-t border-white/6">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
           <motion.p
             {...fade(0)}
