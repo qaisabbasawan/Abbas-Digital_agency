@@ -6,7 +6,7 @@ import RevealText from './anim/RevealText'
 import Magnetic from './anim/Magnetic'
 import { clientSites } from '../data/clientSites'
 
-const featured = clientSites.map(p => ({ ...p, metric: p.stat, metricLabel: p.statLabel }))
+const featured = clientSites.filter(p => p.featured !== false).map(p => ({ ...p, metric: p.stat, metricLabel: p.statLabel }))
 
 const catColors = {
   Web: '#2E55E0',
