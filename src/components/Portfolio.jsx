@@ -182,7 +182,7 @@ export default function Portfolio() {
   })
 
   return (
-    <section id="portfolio" className="py-28 lg:py-36 bg-bg-dark relative">
+    <section id="portfolio" className="py-20 lg:py-28 bg-bg-dark relative">
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
 

@@ -101,8 +101,9 @@ export default function LandingPage() {
 
       <div className={GLASS_UI ? 'glass-ui' : undefined} style={{ position: 'relative', zIndex: 10 }}>
 
-        {/* Hero — sticky pin zone (hero stays on screen for 80 vh while zooming back) */}
-        <div style={{ height: '180vh', position: 'relative' }}>
+        {/* Hero — sticky pin zone (hero stays on screen for 50 vh while it fades back,
+            so the next section arrives as it disappears — no blank screen) */}
+        <div style={{ height: '150vh', position: 'relative' }}>
           <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden' }}>
             <Hero />
           </div>

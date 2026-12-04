@@ -193,7 +193,7 @@ export default function AIAnalyzerSection() {
   ]
 
   return (
-    <section className="relative py-28 overflow-hidden">
+    <section className="relative py-20 lg:py-28 overflow-hidden">
       {/* Ambient glows */}
       <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full blur-[180px] pointer-events-none opacity-40"
         style={{ background: 'rgba(46,85,224,0.09)' }} />

@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, useAnimationFrame } from 'framer-motio
 import { Link } from 'react-router-dom'
 import {
   Globe, ShoppingCart, Smartphone,
-  Bot, TrendingUp, Palette,
+  Bot, TrendingUp, Palette, CheckCircle2,
 } from 'lucide-react'
 import Magnetic from './anim/Magnetic'
 
@@ -189,9 +189,10 @@ export default function Hero() {
   /* Scroll-into-background effect (driven by window scrollY so it works with sticky pin) */
   const { scrollY } = useScroll()
   const vh          = typeof window !== 'undefined' ? window.innerHeight : 800
-  const scale       = useTransform(scrollY, [0, vh * 0.80], [1, 0.80])
-  const opacity     = useTransform(scrollY, [0, vh * 0.55], [1, 0])
-  const blurPx      = useTransform(scrollY, [0, vh * 0.60], [0, 10])
+  // Fade over the pin (0.5vh) plus the hero's exit, so it never sits invisible on screen
+  const scale       = useTransform(scrollY, [0, vh * 0.80], [1, 0.88])
+  const opacity     = useTransform(scrollY, [0, vh * 1.0], [1, 0])
+  const blurPx      = useTransform(scrollY, [0, vh * 1.0], [0, 8])
   const filterBlur  = useTransform(blurPx,  v => `blur(${v}px)`)
 
   /* Trigger "inView" after mount so tags animate in */
@@ -262,11 +263,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65, duration: 0.55 }}
-            className="text-white/45 text-[15px] leading-relaxed max-w-md mb-10"
+            className="text-white/65 text-[15px] sm:text-base leading-relaxed max-w-lg mb-9"
           >
-            Full-service digital marketing agency delivering SEO, web design,
-            mobile apps and branding worldwide. Transforming businesses since 2012
-            with results-driven, world-class digital solutions.
+            Websites, online stores, apps and marketing that bring in customers —
+            built by one team for growing businesses in the USA, UK, Europe, the
+            Gulf and Pakistan. Since 2012.
           </motion.p>
 
           {/* Buttons */}
@@ -281,7 +282,7 @@ export default function Hero() {
                 to="/contact"
                 className="shimmer-btn inline-flex items-center gap-2 px-7 py-3.5 text-sm tracking-wide text-white font-medium hover:opacity-90 transition-opacity"
               >
-                Start a Project
+                Get a Free Quote
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -297,15 +298,20 @@ export default function Hero() {
             </Magnetic>
           </motion.div>
 
-          {/* Mobile services hint */}
-          <motion.p
+          {/* Trust points — the reasons a first-time visitor can say yes */}
+          <motion.ul
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.3, duration: 0.5 }}
-            className="mt-8 text-white/25 text-xs tracking-widest uppercase lg:hidden"
+            transition={{ delay: 1.05, duration: 0.5 }}
+            className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-white/55 text-[13px]"
           >
-            Web · E-Commerce · Mobile · AI · Marketing · Branding
-          </motion.p>
+            {['US-registered LLC', 'Fixed written quotes', 'Reply within 24 hours'].map(t => (
+              <li key={t} className="flex items-center gap-1.5">
+                <CheckCircle2 size={14} className="text-emerald-400" strokeWidth={2} aria-hidden />
+                {t}
+              </li>
+            ))}
+          </motion.ul>
         </div>
       </div>
 

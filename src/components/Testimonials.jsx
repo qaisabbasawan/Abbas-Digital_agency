@@ -48,7 +48,7 @@ export default function Testimonials() {
   const t = list[cur]
 
   return (
-    <section id="testimonials" className="py-28 lg:py-36 bg-bg-dark relative overflow-hidden">
+    <section id="testimonials" className="py-20 lg:py-28 bg-bg-dark relative overflow-hidden">
 
       {/* Ambient aurora */}
       <div className="absolute top-1/2 -left-32 w-[420px] h-[420px] -translate-y-1/2 bg-brand-blue/8 rounded-full blur-[130px] pointer-events-none" />
