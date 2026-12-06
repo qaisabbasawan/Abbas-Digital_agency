@@ -191,7 +191,7 @@ export default function Process() {
   const cometOpacity = useTransform(beam, [0, 0.02, 0.96, 1], [0, 1, 1, 0])
 
   return (
-    <section id="process" className="py-28 lg:py-36 bg-bg-dark relative overflow-hidden">
+    <section id="process" className="py-20 lg:py-28 bg-bg-dark relative overflow-hidden">
 
       {/* Ambient background blobs */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-brand-blue/6 rounded-full blur-[120px] pointer-events-none" />

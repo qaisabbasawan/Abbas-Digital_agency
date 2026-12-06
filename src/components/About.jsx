@@ -90,7 +90,7 @@ export default function About() {
   const yGlow  = useTransform(scrollYProgress, [0, 1], [120, -120])
 
   return (
-    <section id="about" ref={sectionRef} className="py-28 lg:py-36 bg-bg-dark2 relative overflow-hidden">
+    <section id="about" ref={sectionRef} className="py-20 lg:py-28 bg-bg-dark2 relative overflow-hidden">
 
       {/* Dot grid backdrop */}
       <div

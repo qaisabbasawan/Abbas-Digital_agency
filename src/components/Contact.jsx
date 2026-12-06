@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Mail, MapPin, Send } from 'lucide-react'
+import { Mail, MapPin, Send, MessageCircle, Phone } from 'lucide-react'
 import RevealText from './anim/RevealText'
 import { EmailText } from './EmailLink'
 import { useAuth } from '../admin/context/AuthContext'
@@ -14,6 +14,13 @@ const info = [
   { Icon: Mail,   label: 'Email',           val: '', email: true, color: '#E8155A' },
   { Icon: MapPin, label: 'Visit Us',        val: 'H 1-A, IVY Street, Banigala, Islamabad, Pakistan', color: '#2E55E0' },
   { Icon: MapPin, label: 'Mailing Address', val: '1001 S Main St Ste 500, Kalispell, MT 59901, USA', color: '#7C3AED' },
+]
+
+/* One-tap contact — many clients would rather message or call than fill a form */
+const quick = [
+  { Icon: MessageCircle, label: 'WhatsApp · USA',      val: '+1 (667) 766-2781', href: 'https://wa.me/16677662781', color: '#25D366' },
+  { Icon: MessageCircle, label: 'WhatsApp · Pakistan', val: '+92 300 5935125',   href: 'https://wa.me/923005935125', color: '#25D366' },
+  { Icon: Phone,         label: 'Call · USA office',   val: '+1 (843) 733-0701', href: 'tel:+18437330701',          color: '#0EA5E9' },
 ]
 
 export default function Contact() {
@@ -50,7 +57,7 @@ export default function Contact() {
     `w-full rounded-xl bg-white/3 border ${errors[f] ? 'border-red-500/60' : 'border-white/10'} px-4 py-3.5 text-[14.5px] text-white placeholder-white/30 focus:outline-hidden focus:border-brand-pink/60 focus:bg-white/5 focus:shadow-[0_0_28px_rgba(232,21,90,0.14)] transition-all duration-300`
 
   return (
-    <section id="contact" className="py-28 lg:py-36 bg-bg-dark2 relative overflow-hidden">
+    <section id="contact" className="py-20 lg:py-28 bg-bg-dark2 relative overflow-hidden">
 
       {/* Backdrop — dot grid + aurora */}
       <div
@@ -95,9 +102,10 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ delay: 0.2, duration: 0.55 }}
-              className="text-white/45 text-[15px] leading-relaxed mb-9"
+              className="text-white/60 text-[15px] leading-relaxed mb-9"
             >
-              Ready to grow your business? Drop us a message and we will get back to you within 24 hours.
+              Tell us what you need and get a fixed written quote — no obligation. Message us on WhatsApp,
+              call, or use the form; we reply within 24 hours.
             </motion.p>
 
             {/* Availability badge */}
@@ -115,6 +123,25 @@ export default function Contact() {
               </span>
               <span className="text-green-400 text-[12px] font-medium tracking-wide">Available for new projects</span>
             </motion.div>
+
+            {/* Quick contact */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+              {quick.map(({ Icon, label, val, href, color }) => (
+                <a
+                  key={label}
+                  href={href}
+                  {...(href.startsWith('tel:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                  className="group flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 p-3.5 rounded-2xl transition-colors hover:bg-white/[0.06]"
+                  style={{ background: 'rgba(255,255,255,0.025)', border: `1px solid ${color}40` }}
+                >
+                  <Icon size={17} style={{ color }} strokeWidth={1.9} className="shrink-0" />
+                  <span>
+                    <span className="block text-white/45 text-[10px] uppercase tracking-[0.16em]">{label}</span>
+                    <span className="block text-white text-[13px] font-medium whitespace-nowrap">{val}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
 
             {/* Info rows */}
             <div className="space-y-3">

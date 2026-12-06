@@ -16,49 +16,56 @@ const services = [
   {
     Icon: Globe,
     title: 'Web Development',
+    slug: 'web-development',
     desc: 'Custom WordPress, WooCommerce and React/Next.js websites built for performance, SEO, and conversions.',
     color: '#2E55E0',
   },
   {
     Icon: ShoppingCart,
     title: 'E-Commerce',
+    slug: 'ecommerce',
     desc: 'Shopify, WooCommerce, Amazon and eBay stores with seamless payment integration and conversion optimisation.',
     color: '#E8155A',
   },
   {
     Icon: Smartphone,
     title: 'Mobile Apps',
+    slug: 'mobile-apps',
     desc: 'Native iOS and Android apps from concept to App Store launch. Great UX, clean code, ongoing support.',
     color: '#7C3AED',
   },
   {
     Icon: Bot,
     title: 'AI & Chatbots',
+    slug: 'ai-chatbots',
     desc: 'WhatsApp and Facebook chatbots, ChatGPT integrations and smart automation that works around the clock.',
     color: '#0891B2',
   },
   {
     Icon: TrendingUp,
     title: 'Digital Marketing',
+    slug: 'digital-marketing',
     desc: 'SEO, Google Ads, social media management and email campaigns designed to drive qualified traffic and real ROI.',
     color: '#059669',
   },
   {
     Icon: Palette,
     title: 'Branding & Design',
+    slug: 'branding-design',
     desc: 'Logo design, brand identity, UI/UX and marketing materials that make your business unforgettable.',
     color: '#D97706',
   },
   {
     Icon: Boxes,
     title: 'ERP Solutions',
+    slug: 'erp-solutions',
     desc: 'Modular, cloud-native ERP with AI demand forecasting, real-time fraud detection and a multilingual chatbot — built on Next.js + Supabase.',
     color: '#4F46E5',
   },
 ]
 
 /* ── One tall 3D glass card ── */
-function ServiceCard({ Icon, title, desc, color, i }) {
+function ServiceCard({ Icon, title, slug, desc, color, i }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 48 }}
@@ -69,8 +76,8 @@ function ServiceCard({ Icon, title, desc, color, i }) {
     >
       <TiltCard max={8} glareColor={`${color}29`}>
         <Link
-          to="/services"
-          className="glass-card group relative flex flex-col h-[480px] p-9 rounded-3xl overflow-hidden"
+          to={`/services/${slug}`}
+          className="glass-card group relative flex flex-col lg:h-[480px] p-7 lg:p-9 rounded-3xl overflow-hidden"
           style={{
             '--glass-tint': color,
             background: `linear-gradient(165deg, ${color}16 0%, rgba(255,255,255,0.015) 42%), rgba(8,14,42,0.55)`,
@@ -99,7 +106,7 @@ function ServiceCard({ Icon, title, desc, color, i }) {
           </span>
 
           {/* Icon orb with spinning energy ring */}
-          <div className="relative w-[88px] h-[88px] mb-auto">
+          <div className="relative w-[72px] h-[72px] lg:w-[88px] lg:h-[88px] lg:mb-auto">
             <div
               className="absolute inset-0 rounded-full animate-spin-slow"
               style={{
@@ -124,8 +131,8 @@ function ServiceCard({ Icon, title, desc, color, i }) {
           </div>
 
           {/* Text */}
-          <h3 className="text-white font-bold text-[26px] leading-tight mb-3 mt-8">{title}</h3>
-          <p className="text-white/50 text-[14.5px] leading-relaxed mb-7">{desc}</p>
+          <h3 className="text-white font-bold text-[24px] lg:text-[26px] leading-tight mb-3 mt-6 lg:mt-8">{title}</h3>
+          <p className="text-white/60 text-[14.5px] leading-relaxed mb-6 lg:mb-7">{desc}</p>
 
           {/* CTA */}
           <span
